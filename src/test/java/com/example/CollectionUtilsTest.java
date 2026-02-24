@@ -156,4 +156,29 @@ public class CollectionUtilsTest {
         }
         assertEquals(6, sum);
     }
+
+    @Test
+    public void testGetFirst() {
+        // VIOLATION: Iterator_HasNext — next() without hasNext()
+        List<String> items = Arrays.asList("alpha", "beta");
+        String first = CollectionUtils.getFirst(items);
+        assertEquals("alpha", first);
+    }
+
+    @Test
+    public void testJoinSyncList() {
+        // VIOLATION: Collections_SynchronizedCollection — iterating without synchronized block
+        List<String> syncList = CollectionUtils.createSyncList("a", "b", "c");
+        String result = CollectionUtils.joinSyncList(syncList);
+        assertTrue(result.contains("a"));
+        assertTrue(result.contains("b"));
+        assertTrue(result.contains("c"));
+    }
+
+    @Test
+    public void testBuildCharSequenceMap() {
+        // VIOLATION: CharSequence_NotInMap — mutable StringBuilder as HashMap key
+        Map<CharSequence, Integer> map = CollectionUtils.buildCharSequenceMap();
+        assertEquals(2, map.size());
+    }
 }

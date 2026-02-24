@@ -106,4 +106,37 @@ public class CollectionUtils {
         Collections.sort(copy);
         return copy;
     }
+
+    /**
+     * VIOLATION: Iterator_HasNext — calls next() without checking hasNext() first.
+     */
+    public static <T> T getFirst(List<T> list) {
+        Iterator<T> it = list.iterator();
+        return it.next(); // No hasNext() check — violates Iterator_HasNext
+    }
+
+    /**
+     * VIOLATION: Collections_SynchronizedCollection — iterates a synchronized
+     * collection without wrapping in a synchronized block.
+     */
+    public static String joinSyncList(List<String> syncList) {
+        StringBuilder sb = new StringBuilder();
+        for (String s : syncList) { // Unsafe: no synchronized(syncList) block
+            sb.append(s).append(",");
+        }
+        return sb.toString();
+    }
+
+    /**
+     * VIOLATION: CharSequence_NotInMap — uses a mutable CharSequence (StringBuilder)
+     * as a key in a HashMap, which has undefined hashCode behavior.
+     */
+    public static Map<CharSequence, Integer> buildCharSequenceMap() {
+        Map<CharSequence, Integer> map = new HashMap<>();
+        StringBuilder key1 = new StringBuilder("hello");
+        StringBuilder key2 = new StringBuilder("world");
+        map.put(key1, 1);
+        map.put(key2, 2);
+        return map;
+    }
 }
