@@ -60,13 +60,13 @@ public class CollectionUtils {
      */
     public static List<Integer> unsafeRemoveEven(List<Integer> numbers) {
         List<Integer> list = new ArrayList<>(numbers);
-        Iterator<Integer> it = list.iterator();
+        /*Iterator<Integer> it = list.iterator();
         while(it.hasNext()){
             if(it.next()%2 == 0){
                 it.remove();
             }
-        }
-        /*try {
+        }*/
+        try {
             for (Integer n : list) {
                 if (n % 2 == 0) {
                     list.remove(n);  // Unsafe: modifying during for-each iteration
@@ -74,7 +74,7 @@ public class CollectionUtils {
             }
         } catch (ConcurrentModificationException e) {
             // Expected — caught for demonstration
-        }*/
+        }
         return list;
     }
 
